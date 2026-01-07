@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bayan Peduli Scholarship Program</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET & VARIABLES --- */
+        :root {
+            --primary: #0056b3;
+            --secondary: #f4b400;
+            --text-dark: #202124;
+            --text-grey: #5f6368;
+            --bg-light: #f8f9fa;
+            --surface: #ffffff;
+            --shadow-card: 0 10px 30px rgba(0,0,0,0.05);
+            --shadow-float: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes floatUp {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- COMPONENTS --- */
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #eee;
+            padding: 1rem 5%;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo span { color: var(--secondary); }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            filter: brightness(0.4);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            padding: 0 20px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .hero h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Stats Banner */
+        .stats-banner {
+            background: white;
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 20px;
+            box-shadow: var(--shadow-card);
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0;
+            line-height: 1;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: var(--text-grey);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        /* Layout & Typography */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p { color: var(--text-grey); }
+
+        /* Pillars & Content Boxes */
+        .grid-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 4rem;
+        }
+
+        .info-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .info-box h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        /* Lists & Chips */
+        .styled-list { list-style: none; }
+        .styled-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+        .styled-list li:last-child { border-bottom: none; }
+        .check { color: var(--secondary); font-weight: bold; }
+
+        .chip-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .chip {
+            background: #e8f0fe;
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .chip:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Benefit Cards */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 4rem;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 24px;
+            position: relative;
+            box-shadow: var(--shadow-card);
+            transition: all 0.3s ease;
+            animation: floatUp 6s ease-in-out infinite;
+        }
+        .benefit-card:nth-child(2n) { animation-delay: 1s; }
+        .benefit-card:nth-child(3n) { animation-delay: 2s; }
+        
+        .benefit-card:hover {
+            box-shadow: var(--shadow-float);
+            transform: translateY(-8px);
+            z-index: 2;
+            animation-play-state: paused;
+        }
+
+        .card-icon {
+            width: 50px; height: 50px;
+            background: #fff3cd;
+            color: var(--secondary);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-tag {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin: 0.5rem 0;
+        }
+        .price-period { font-size: 0.9rem; color: var(--text-grey); font-weight: normal; }
+
+        /* Partners Section */
+        .partners-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 4rem;
+        }
+        .partner-logos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 2rem;
+        }
+        .uni-tag {
+            border: 2px solid #eee;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            color: var(--text-grey);
+            font-size: 0.9rem;
+        }
+        .uni-tag.active { border-color: var(--primary); color: var(--primary); background: #e8f0fe; }
+
+        /* Timeline */
+        .timeline-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding-left: 30px;
+        }
+        .timeline-line {
+            position: absolute;
+            left: 0; top: 10px; bottom: 0;
+            width: 3px; background: #e0e0e0;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding-left: 40px;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -8.5px; top: 5px;
+            width: 20px; height: 20px;
+            background: white;
+            border: 4px solid var(--primary);
+            border-radius: 50%;
+            z-index: 2;
+        }
+        .timeline-date {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: block;
+        }
+        .timeline-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Footer */
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 4rem 10% 2rem;
+            text-align: center;
+        }
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        .footer-content h4 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        .footer-pills {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        .footer-pill {
+            border: 1px solid #334155;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        .copyright {
+            padding-top: 2rem;
+            border-top: 1px solid #1e293b;
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .grid-split { grid-template-columns: 1fr; }
+            .stats-banner { margin-top: 0; border-radius: 0; box-shadow: none; border-bottom: 1px solid #eee; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z"/></svg>
+                BAYAN <span>PEDULI</span>
+            </div>
+            <div style="font-size: 0.9rem; font-weight: 600; color: var(--text-grey);">Mitra UGM</div>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h2>Together in Building The Nation</h2>
+            <h1>Beasiswa Pendidikan<br>Bayan Peduli - UGM</h1>
+            <p>"We are committed to empowering communities in Indonesia and creating a better nation for all."</p>
+        </div>
+    </div>
+
+    <div class="stats-banner">
+        <div class="stat-item">
+            <h3>4.809</h3>
+            <p>Total Penerima</p>
+        </div>
+        <div class="stat-item">
+            <h3 style="color: var(--secondary);">2.187</h3>
+            <p>Beasiswa Nasional</p>
+        </div>
+        <div class="stat-item">
+            <h3>2.319</h3>
+            <p>Mahasiswa Kaltim</p>
+        </div>
+        <div class="stat-item">
+            <h3>118</h3>
+            <p>Mahasiswa Difabel</p>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="grid-split">
+            <div class="info-box">
+                <h3>Bidang Studi Sasaran</h3>
+                <ul class="styled-list">
+                    <li><span class="check">✓</span> Sustainability (Keberlanjutan)</li>
+                    <li><span class="check">✓</span> Kesehatan Masyarakat, Lingkungan, Gizi</li>
+                    <li><span class="check">✓</span> Teknik, Ekonomi, Hukum, Sosial</li>
+                    <li><span class="check">✓</span> Pertanian, Perikanan, Kehutanan</li>
+                    <li><span class="check">✓</span> Teknologi Informasi / Komputer</li>
+                    <li><span class="check">✓</span> Pertambangan & Geologi</li>
+                    <li><span class="check">✓</span> Keguruan / Pendidikan</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <h3>Fakultas Prioritas UGM</h3>
+                <p style="margin-bottom: 20px; color: var(--text-grey);">Diutamakan mahasiswa S1/D4 dari fakultas berikut:</p>
+                <div class="chip-container">
+                    <span class="chip">Fakultas Teknik</span>
+                    <span class="chip">MIPA (Matematika & IPA)</span>
+                    <span class="chip">Fakultas Pertanian</span>
+                    <span class="chip">Fakultas Kehutanan</span>
+                    <span class="chip">Fakultas Peternakan</span>
+                    <span class="chip">Fakultas Geografi</span>
+                    <span class="chip">Teknologi Pertanian</span>
+                    <span class="chip">Biologi</span>
+                </div>
+                <div style="margin-top: 20px; padding: 15px; background: #fff8e1; border-radius: 10px; font-size: 0.9rem; color: #856404;">
+                    <strong>Syarat Akademik:</strong> Nilai Rapor Kelas XII rata-rata minimal <strong>7.50</strong>.
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <h2>Manfaat Beasiswa Penuh</h2>
+            <p>Dukungan finansial komprehensif hingga lulus kuliah</p>
+        </div>
+
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="card-icon">🎓</div>
+                <div class="price-tag">Rp 3.075rb<span class="price-period">/smt</span></div>
+                <h4>Biaya Pendidikan (UKT)</h4>
+                <p style="font-size: 0.9rem; color: var(--text-grey); margin-top: 10px;">Ditanggung penuh atau sesuai pagu maksimal setiap semester.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="card-icon">💰</div>
+                <div class="price-tag">Rp 2.500rb<span class="price-period">/bln</span></div>
+                <h4>Biaya Hidup</h4>
+                <p style="font-size: 0.9rem; color: var(--text-grey); margin-top: 10px;">Uang saku bulanan untuk kebutuhan sehari-hari.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="card-icon">🏠</div>
+                <div class="price-tag">Rp 1.000rb<span class="price-period">/bln</span></div>
+                <h4>Akomodasi / Kos</h4>
+                <p style="font-size: 0.9rem; color: var(--text-grey); margin-top: 10px;">Tunjangan khusus tempat tinggal di Yogyakarta.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="card-icon">📚</div>
+                <div class="price-tag">Rp 900rb<span class="price-period">/smt</span></div>
+                <h4>Tunjangan Buku</h4>
+                <p style="font-size: 0.9rem; color: var(--text-grey); margin-top: 10px;">Untuk pembelian literatur dan materi kuliah.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="card-icon">🔬</div>
+                <div class="price-tag">Rp 5.000rb<span class="price-period">(1x)</span></div>
+                <h4>Biaya Skripsi</h4>
+                <p style="font-size: 0.9rem; color: var(--text-grey); margin-top: 10px;">Bantuan penelitian tugas akhir di semester atas.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="card-icon">🎓</div>
+                <div class="price-tag">Rp 500rb<span class="price-period">(1x)</span></div>
+                <h4>Biaya Wisuda</h4>
+                <p style="font-size: 0.9rem; color: var(--text-grey); margin-top: 10px;">Bantuan administrasi kelulusan.</p>
+            </div>
+        </div>
+
+        <div class="partners-section">
+            <h3>Mitra Universitas Bayan Peduli</h3>
+            <p style="font-size: 0.9rem; color: var(--text-grey);">Program Beasiswa Mahasiswa Berprestasi & Tidak Mampu (Nasional)</p>
+            <div class="partner-logos">
+                <div class="uni-tag active">Univ. Gadjah Mada</div>
+                <div class="uni-tag">Univ. Indonesia</div>
+                <div class="uni-tag">Inst. Pertanian Bogor</div>
+                <div class="uni-tag">Inst. Teknologi Bandung</div>
+                <div class="uni-tag">ITS Surabaya</div>
+                <div class="uni-tag">Univ. Diponegoro</div>
+                <div class="uni-tag">UPN Yogyakarta</div>
+                <div class="uni-tag">UNY</div>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <h2>Timeline Seleksi 2025/2026</h2>
+        </div>
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="timeline-date">4 AGUSTUS – 15 SEPTEMBER</span>
+                <div class="timeline-content">
+                    <h4>Pendaftaran Online</h4>
+                    <p style="font-size: 0.9rem; margin-top: 5px;">Via simaster.ugm.ac.id. Unggah berkas SKTM, Slip Gaji, Rapor, dan Sertifikat.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="timeline-date">1 – 30 SEPTEMBER</span>
+                <div class="timeline-content">
+                    <h4>Seleksi Administrasi</h4>
+                    <p style="font-size: 0.9rem; margin-top: 5px;">Verifikasi dokumen oleh Ditmawa UGM. Memastikan kriteria ekonomi dan akademik terpenuhi.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="timeline-date">1 – 18 OKTOBER</span>
+                <div class="timeline-content">
+                    <h4>Wawancara User</h4>
+                    <p style="font-size: 0.9rem; margin-top: 5px;">Sesi wawancara dengan tim HR/CSR Bayan Resources untuk menilai karakter dan motivasi.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="timeline-date">3 – 14 NOVEMBER</span>
+                <div class="timeline-content">
+                    <h4>Pengumuman Final</h4>
+                    <p style="font-size: 0.9rem; margin-top: 5px;">Penetapan penerima beasiswa dan penandatanganan kontrak studi.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h4>Bayan Peduli CSR Pillars</h4>
+            <div class="footer-pills">
+                <span class="footer-pill">Education</span>
+                <span class="footer-pill">Health & Wellbeing</span>
+                <span class="footer-pill">Social Economic Development</span>
+                <span class="footer-pill">Environment</span>
+            </div>
+            <div class="copyright">
+     
